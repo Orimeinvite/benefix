@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#050706">
+<title>Benefix</title>
+<style>
+:root{--bg:#050706;--card:#0c110f;--ink:#f2f7f4;--mut:#8fa89b;--line:#18291f;--g:#047857;--g2:#10b981;--r:#ef4444;--f:#09100c;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box}html{color-scheme:dark}
+body{margin:0;background:radial-gradient(circle at 90% -5%,#0b4a30 0,transparent 42%),radial-gradient(circle at 0 100%,#06361f 0,transparent 40%),var(--bg) fixed;color:var(--ink);font-family:Inter,system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+#app{max-width:460px;margin:0 auto;padding:16px 16px 100px;min-height:100vh}
+h1{font-size:24px;margin:6px 0 4px}h2{font-size:18px;margin:20px 0 10px}.m{color:var(--mut);font-size:14px}
+.card{background:linear-gradient(160deg,#101a15,#090e0b);border:1px solid var(--line);border-radius:18px;padding:14px;margin:10px 0;box-shadow:0 4px 18px rgba(0,0,0,.35)}
+label{display:block;font-weight:700;margin:14px 0 6px}
+input,select{width:100%;height:50px;border-radius:14px;border:1.5px solid var(--line);background:var(--f);color:var(--ink);font:inherit;padding:0 14px}
+input:focus-visible,button:focus-visible,select:focus-visible{outline:2px solid var(--g2);outline-offset:1px}
+.b{display:block;width:100%;height:52px;border:0;border-radius:16px;background:linear-gradient(135deg,#0fa070,#056b49);color:#fff;box-shadow:0 6px 20px rgba(16,185,129,.35);font:inherit;font-weight:700;font-size:16px;cursor:pointer;margin-top:16px}
+.b.s{width:auto;height:38px;padding:0 14px;font-size:14px;margin:0;display:inline-block}
+.b.o{background:none;color:var(--g2);border:1.5px solid var(--line);box-shadow:none}.b.d{background:var(--r);color:#fff;box-shadow:none}.b:disabled{opacity:.5;cursor:not-allowed}
+.row{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.tag{font-size:12px;font-weight:700;border-radius:99px;padding:4px 11px;color:#fff}
+.pend{background:#b78a00}.ok{background:#16a34a}.no{background:#c0392b}
+.err{color:var(--r);font-size:13px;margin-top:6px}a{color:var(--g2);font-weight:700}
+.bar{height:8px;border-radius:9px;background:var(--line);overflow:hidden}.bar i{display:block;height:100%;background:var(--g2)}
+.tabs{display:flex;gap:6px;overflow-x:auto;margin:10px 0}.tabs button{flex:none}
+.ic{width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:var(--card);color:var(--ink);display:grid;place-items:center;cursor:pointer}
+.hero2{background:linear-gradient(145deg,#04371f,#0a7a4b 60%,#065f3a);border:1px solid rgba(52,211,153,.5);color:#fff;border-radius:26px;padding:18px;margin:12px 0;box-shadow:0 12px 32px rgba(0,0,0,.55)}
+.pill{background:#fff;color:#065f3a;border-radius:99px;padding:10px 16px;font-weight:700;font-size:15px}.pill.o{background:none;color:#fff;border:1.5px solid rgba(255,255,255,.5)}
+.big{font-size:40px;font-weight:800;margin:14px 0 4px}
+.three{display:flex;justify-content:space-around;margin-top:16px}.three button{background:none;border:0;color:#fff;font:inherit;font-weight:700;display:grid;justify-items:center;gap:8px;cursor:pointer}.three i{width:54px;height:54px;border-radius:50%;background:#fff;color:#065f3a;display:grid;place-items:center}
+.ey{color:#34d399;font-weight:800;font-size:13px;letter-spacing:.5px;margin-top:22px}
+.w2{display:grid;grid-template-columns:1fr 1fr;gap:12px}.w2 .card{margin:4px 0}
+.wsel{text-align:left;font:inherit;color:var(--ink);cursor:pointer}.wsel.on{border-color:var(--g2);box-shadow:0 0 0 2px var(--g2)}
+.wi{width:44px;height:44px;border-radius:50%;background:rgba(52,211,153,.14);border:1px solid rgba(52,211,153,.35);color:#34d399;display:grid;place-items:center;margin-bottom:10px}
+.pc{background:linear-gradient(145deg,#04371f,#0a7a4b 60%,#065f3a);border:1px solid rgba(52,211,153,.45);color:#fff;border-radius:24px;padding:18px;display:flex;gap:14px;align-items:center;margin:12px 0}
+.av{width:78px;height:78px;border-radius:50%;background:#0c110f;border:3px solid #34d399;display:grid;place-items:center;overflow:hidden;color:#34d399;flex:none}.av img{width:100%;height:100%;object-fit:cover}
+.ed{margin-left:auto;background:#fff;color:#065f3a;border:0;border-radius:99px;padding:12px 16px;font:inherit;font-weight:800;cursor:pointer}
+.st{display:grid;grid-template-columns:repeat(3,1fr);text-align:center;padding:16px 4px}.st b{display:block;font-size:20px}.st span{font-size:11px;color:var(--mut);font-weight:700;letter-spacing:.5px}
+.mn{padding:0;overflow:hidden}.mi{display:flex;align-items:center;gap:14px;padding:16px;border:0;border-bottom:1px solid var(--line);background:none;color:var(--ink);font:inherit;width:100%;text-align:left;cursor:pointer}.mi:last-child{border:0}.mi small{display:block;color:var(--mut)}.mi b{display:block;font-size:17px}.mi .wi{margin:0;flex:none}.mi .ch{margin-left:auto;color:var(--mut)}
+nav{position:fixed;left:0;right:0;bottom:0;display:flex;justify-content:center;padding:0 12px calc(12px + env(safe-area-inset-bottom,0px))}
+nav div{display:flex;max-width:460px;width:100%;background:var(--card);border:1px solid var(--line);border-radius:32px;box-shadow:0 6px 24px rgba(0,0,0,.5);padding:6px;gap:2px}
+nav button{flex:1;border:0;background:none;color:var(--mut);padding:11px 2px;border-radius:26px;font:inherit;font-size:13px;font-weight:600;cursor:pointer}nav button.on{background:linear-gradient(#10b981,#047857);color:#fff}
+body.au{background:radial-gradient(circle at 80% 0,#0a6b43 0,#06241a 45%,#030605 100%) fixed;color:#fff}
+.au #app{padding-bottom:40px}.ac{position:relative;z-index:1;text-align:center}
+.abrand{font-size:32px;font-weight:800;color:#fff;margin:18px 0 6px}.abrand b{color:#34d399;font-size:36px}
+.coin{position:fixed;border-radius:50%;background:radial-gradient(circle at 35% 30%,#a7f3d0,#10b981 60%,#047857);box-shadow:0 8px 24px rgba(0,0,0,.4);pointer-events:none;z-index:0}
+.join{font-size:44px;font-weight:700;line-height:1.1;margin:0 0 14px}
+input.ai,select.ai{display:block;width:100%;height:44px;border-radius:2px;border:0;background:linear-gradient(90deg,#fff,#c9f4f4);color:#0a3b44;font:inherit;font-size:15px;padding:0 12px;margin:8px 0;text-align:left}
+input.ai::placeholder{color:#7b9a9f}
+input.ul{display:block;width:100%;background:none;border:0;border-bottom:1px solid rgba(255,255,255,.6);border-radius:0;color:#fff;height:42px;margin:12px 0;padding:0;font:inherit}
+input.ul::placeholder{color:rgba(255,255,255,.7);text-transform:uppercase;font-size:12px}
+.ay{display:block;width:100%;max-width:240px;margin:16px auto;height:44px;border:0;border-radius:99px;background:linear-gradient(#10b981,#047857);color:#fff;font:inherit;font-weight:800;letter-spacing:1px;cursor:pointer;box-shadow:0 0 0 3px rgba(52,211,153,.3)}.ay:disabled{opacity:.6}
+.glass{background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.18);border-radius:18px;padding:22px;text-align:left;margin:14px 0}
+.al{color:#fff;font-weight:700;cursor:pointer;background:none;border:0;font:inherit;text-decoration:underline}
+.au .err{color:#ffb4b4}
+</style></head><body><div id="app"></div><nav id="nav" hidden><div></div></nav>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.min.js"></script>
+<script>
+var SB_URL='https://sxdxunfsmwlrmovszuph.supabase.co',SB_KEY='sb_publishable_qRSYVmQ0TFzqaRivnS4tvA_pdXYvc1P';
+var sb=supabase.createClient(SB_URL,SB_KEY),me=null,set=null,TK=[],v='home',sub='',msg='',ww='sales',tm;
+function $(i){return document.getElementById(i)}
+function esc(t){return String(t==null?'':t).replace(/[&<>"']/g,function(c){return{'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]})}
+function N(n){return '\u20a6'+Number(n||0).toLocaleString()}
+function D(t){return new Date(t).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})}
+function page(h){$('app').innerHTML=h}
+function go(x,y){v=x;sub=y||'';msg='';R()}
+function er(t){var x=$('er');if(x)x.textContent=t}
+function fail(x){return(x&&x.message)||'Something went wrong. Try again.'}
+async function rpc(n,a){var r=await sb.rpc(n,a||{});if(r.error)throw r.error;return r.data}
+function reward(){return Math.floor((set?set.daily_reward:0)/Math.max(1,TK.length))}
+function lag(){var p={};new Intl.DateTimeFormat('en-GB',{timeZone:'Africa/Lagos',hour:'numeric',minute:'numeric',weekday:'short',hour12:false}).formatToParts(new Date()).forEach(function(x){p[x.type]=x.value});return{h:(+p.hour)%24,m:+p.minute,d:p.weekday}}
+function salesOpen(){return set.open_now||lag().h<16}
+function tasksOpen(){var t=lag(),m=t.h*60+t.m;return set.open_now||(t.d==='Fri'&&m>=480&&m<570)}
+function f(id,l,p,h,t){return '<label for="'+id+'">'+l+'</label><input id="'+id+'" type="'+(t||'text')+'" placeholder="'+p+'" autocapitalize="none">'+(h?'<div class="m" style="margin-top:6px">'+h+'</div>':'')}
+function logo(z){return '<svg width="'+z+'" height="'+z+'" viewBox="0 0 48 48" aria-label="Benefix"><circle cx="24" cy="24" r="22" fill="#07100b" stroke="#34d399" stroke-width="2"/><path d="M24 11l11 9-11 17L13 20z" fill="#34d399"/><path d="M13 20h22M24 11l-5 9 5 17 5-17z" fill="none" stroke="#07100b" stroke-width="1.6" stroke-linejoin="round"/></svg>'}
+function ic(p){return '<svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'+p+'</svg>'}
+var P={user:'<circle cx="12" cy="8" r="4"/><path d="M4 21c0-4 4-6 8-6s8 2 8 6"/>',out:'<path d="M9 21H5a2 2 0 01-2-2V5a2 2 0 012-2h4M16 17l5-5-5-5M21 12H9"/>',wal:'<path d="M3 7h16a2 2 0 012 2v9a2 2 0 01-2 2H5a2 2 0 01-2-2zM3 7l2-3h12M16 14h2"/>',task:'<path d="M9 6h12M9 12h12M9 18h12M3 6l1 1 2-2M3 12l1 1 2-2M3 18l1 1 2-2"/>',up:'<path d="M7 17L17 7M8 7h9v9"/>',cam:'<path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3"/>',key:'<circle cx="8" cy="15" r="4"/><path d="M11 12l9-9M16 7l3 3"/>',bank:'<path d="M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 20h18"/>',shield:'<path d="M12 3l8 3v6c0 5-4 8-8 9-4-1-8-4-8-9V6z"/>',ppl:'<circle cx="9" cy="8" r="3"/><path d="M3 20c0-4 3-6 6-6s6 2 6 6M16 5a3 3 0 010 6M18 14c2 1 3 3 3 6"/>'};
+async function refresh(){var s=(await sb.auth.getSession()).data.session;if(!s){me=null;return}
+ var r=await sb.from('profiles').select('*').eq('id',s.user.id).maybeSingle();me=r.data||null;
+ var st=await sb.from('settings').select('*').eq('id',1).maybeSingle();set=st.data;
+ var tk=await sb.from('tasks').select('*').order('id');TK=(tk.data||[]).filter(function(t){return t.active})}
+async function out(){await sb.auth.signOut();me=null;v='home';sub='';R()}
+function nav(){var n=$('nav');if(!me||me.is_admin){n.hidden=true;return}n.hidden=false;var it=[['home','Home'],['tasks','Tasks'],['refs','Rewards'],['wd','Withdraw'],['me','Profile']];
+n.firstChild.innerHTML=it.map(function(i){return '<button class="'+(v===i[0]?'on':'')+'" data-v="'+i[0]+'">'+i[1]+'</button>'}).join('');
+n.firstChild.querySelectorAll('button').forEach(function(b){b.onclick=function(){go(b.dataset.v)}})}
+function R(){document.body.classList.remove('au');nav();if(!me)return auth(/[?&]ref=|#signup/.test(location.search+location.hash)?'reg':'login');if(me.is_admin)return admin();
+({home:home,tasks:tasksPg,act:act,refs:refs,wd:wd,me:prof}[v]||home)()}
+async function jn(c){c=(c||'').trim().replace(/^@/,'');var el=$('jn');if(!el)return;if(!c){el.textContent='Admin';return}try{var n=await rpc('inviter_name',{p_code:c});if($('jn'))$('jn').textContent=n||'Admin'}catch(e){}}
+function auth(mode){document.body.classList.add('au');
+var I=function(id,p,t,c){return '<input class="'+(c||'ai')+'" id="'+id+'" type="'+(t||'text')+'" placeholder="'+p+'" autocapitalize="none">'};
+var cs=['Nigeria','Ghana','Kenya','Cameroon','Benin','Togo','South Africa','Other'];
+var h='<span class="coin" style="width:110px;height:110px;right:-34px;top:60px"></span><span class="coin" style="width:64px;height:64px;left:18px;bottom:90px"></span><div class="ac"><div class="abrand"><b>B</b>enefix</div>';
+if(mode==='login')h+='<div style="font-weight:700;font-size:18px">Welcome Back!</div><div class="glass"><div style="font-size:32px">Sign in</div>'+I('user','Username or email','text','ul')+I('pw','Password','password','ul')+'<div class="err" id="er"></div><button class="ay" id="go">Log in</button><div style="text-align:center"><button class="al" id="l1">Forgot Password?</button></div></div><p>Don\'t have an account?</p><button class="ay" style="max-width:130px;height:36px" id="l2">Sign Up</button>';
+if(mode==='reg')h+='<div>Joining under</div><div class="join" id="jn">Admin</div>'+I('name','Full Name')+I('email','Email','email')+I('user','Username')+'<select class="ai" id="cn" aria-label="Country">'+cs.map(function(c){return '<option>'+c+'</option>'}).join('')+'</select>'+I('pw','Password','password')+I('phone','Phone','tel')+I('inv','Referral Code (optional)')+'<label style="display:flex;gap:8px;align-items:center;justify-content:center;font-weight:400;font-size:14px"><input type="checkbox" id="tc" style="width:18px;height:18px"> Terms/conditions</label><div class="err" id="er"></div><button class="ay" id="go">REGISTER</button><p>Already have an account?</p><button class="al" id="l3">SIGN IN</button>';
+if(mode==='fp')h+='<div style="font-size:24px;font-weight:700;margin:10px 0">Reset password</div><p class="m" style="color:#cfe">Enter your email and we will send you a reset link.</p>'+I('email','Email','email')+'<div class="err" id="er"></div><button class="ay" id="go">Send link</button><button class="al" id="l3">Back to sign in</button>';
+if(mode==='new')h+='<div style="font-size:24px;font-weight:700;margin:10px 0">Choose a new password</div>'+I('pw','New password','password')+'<div class="err" id="er"></div><button class="ay" id="go">Save password</button>';
+page(h+'</div>');
+if(mode==='reg'){var q=(new URLSearchParams(location.search).get('ref')||'').trim().toLowerCase();$('inv').value=q;jn(q);$('inv').oninput=function(){var c=this.value;clearTimeout(tm);tm=setTimeout(function(){jn(c)},350)}}
+var W=function(i,fn){if($(i))$(i).onclick=fn};W('l1',function(){auth('fp')});W('l2',function(){auth('reg')});W('l3',function(){auth('login')});
+$('go').onclick=async function(){var b=this,g=function(i){return $(i)?$(i).value.trim():''},e=er;b.disabled=true;
+try{
+if(mode==='reg'){var u={name:g('name'),user:g('user'),email:g('email').toLowerCase(),phone:g('phone').replace(/[\s-]/g,''),country:$('cn').value,pw:$('pw').value,cd:g('inv').replace(/^@/,'').toLowerCase()};
+ if(u.name.length<3)return e('Enter your full name.');if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(u.email))return e('Enter a valid email.');if(!/^[a-z0-9_]{3,20}$/i.test(u.user))return e('Username: 3\u201320 letters, numbers or underscores.');
+ if(u.country==='Nigeria'?!/^(\+?234|0)\d{10}$/.test(u.phone):!/^\+?\d{7,15}$/.test(u.phone))return e('Enter a valid phone number.');if(u.pw.length<6)return e('Password must be at least 6 characters.');if(!$('tc').checked)return e('Please accept the terms and conditions.');
+ if(u.cd&&!(await rpc('inviter_name',{p_code:u.cd})))return e('Referral code not found. Leave it empty if you have none.');
+ var r=await sb.auth.signUp({email:u.email,password:u.pw,options:{data:{name:u.name,username:u.user,phone:u.phone,country:u.country,inviter:u.cd}}});
+ if(r.error)return e(r.error.message);if(!r.data.session)return e('Account created. Check your email to confirm it, then log in.');
+ await refresh();go('home')}
+else if(mode==='login'){var id=g('user'),em=id;if(!id||!$('pw').value)return e('Enter your username or email and password.');
+ if(id.indexOf('@')<0){em=await rpc('login_email',{p_ident:id});if(!em)return e('Log in with your email instead (that username is shared or not found).')}
+ var r2=await sb.auth.signInWithPassword({email:em,password:$('pw').value});if(r2.error)return e('Wrong username, email or password.');await refresh();if(!me){await sb.auth.signOut();return e('Account not found.')}go('home')}
+else if(mode==='fp'){var em2=g('email').toLowerCase();if(!/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(em2))return e('Enter a valid email.');var r3=await sb.auth.resetPasswordForEmail(em2,{redirectTo:location.origin+location.pathname});if(r3.error)return e(r3.error.message);e('If that email has an account, a reset link is on its way.')}
+else{if($('pw').value.length<6)return e('Password must be at least 6 characters.');var r4=await sb.auth.updateUser({password:$('pw').value});if(r4.error)return e(r4.error.message);history.replaceState(null,'',location.pathname);await refresh();go('home')}
+}catch(x){e(fail(x))}finally{b.disabled=false}}}
+async function claimsMap(){var r=await sb.from('task_claims').select('task_id').eq('user_id',me.id).gte('claimed_at',new Date(Date.now()-864e5).toISOString()),m={};(r.data||[]).forEach(function(c){m[c.task_id]=1});return m}
+async function pendMap(){var r=await sb.from('proofs').select('task_id').eq('user_id',me.id).eq('status','pending'),m={};(r.data||[]).forEach(function(c){m[c.task_id]=1});return m}
+async function home(){page('<p class="m">Loading\u2026</p>');await refresh();var cl=await claimsMap(),done=TK.filter(function(t){return cl[t.id]}).length,hr=new Date().getHours(),gr=hr<12?'Good morning':hr<17?'Good afternoon':'Good evening',lk=location.origin+location.pathname+'?ref='+me.code;
+page('<div class="row" style="margin:4px 0 8px"><div class="row" style="gap:12px">'+logo(54)+'<div><div class="m" style="font-size:16px">'+gr+'</div><b style="font-size:24px">'+esc((me.name||'').split(' ')[0])+'</b></div></div><div class="row" style="gap:8px"><button class="ic" data-g="me" aria-label="Profile">'+ic(P.user)+'</button><button class="ic" id="lo" aria-label="Log out">'+ic(P.out)+'</button></div></div>'+
+'<div class="hero2"><div class="row"><span class="pill">Total balance</span><span class="pill o">'+(me.activated?'Activated':'Not activated')+'</span></div><div class="big">'+N(me.sales_bal+me.tasks_bal)+'</div><div>Sales and Tasks wallets combined</div><div class="three"><button id="wl"><i>'+ic(P.wal)+'</i>Wallets</button><button data-g="tasks"><i>'+ic(P.task)+'</i>Tasks</button><button data-g="wd"><i>'+ic(P.up)+'</i>Withdraw</button></div></div>'+
+(me.activated?'':'<div class="card"><b>Activate your account</b><p class="m">It is free. Join our Telegram channel, add bank details and set a withdrawal PIN to start earning.</p><button class="b" data-g="act">Activate now</button></div>')+
+'<div class="ey">YOUR MONEY</div><div class="row"><h2 style="margin:4px 0 12px;font-size:24px">Wallet overview</h2><span class="m">Updated now</span></div><div class="w2" id="wo"><div class="card"><div class="wi">'+ic(P.ppl)+'</div><span class="m">Sales Wallet</span><div style="font-size:22px;font-weight:800">'+N(me.sales_bal)+'</div><div class="m">Referral earnings</div></div><div class="card"><div class="wi">'+ic(P.wal)+'</div><span class="m">Tasks Wallet</span><div style="font-size:22px;font-weight:800">'+N(me.tasks_bal)+'</div><div class="m">Task earnings</div></div></div>'+
+'<div class="card"><div class="bar"><i style="width:'+Math.round(done/Math.max(1,TK.length)*100)+'%"></i></div><p class="m">'+done+' of '+TK.length+' tasks done today. Finish them all to earn '+N(set.daily_reward)+'. Tasks renew every 24 hours.</p></div>'+
+'<div class="card"><b>Your referral link</b><p class="m" style="word-break:break-all">'+esc(lk)+'</p><p class="m">Your referral code: <b>'+esc(me.code)+'</b></p><button class="b o s" id="cp">Copy link</button><p class="m">You earn '+N(set.ref_bonus)+' in your Sales Wallet when someone you invite activates their account.</p></div>'+
+'<div class="card"><b>Need help?</b><p class="m">Join the Telegram channel for the latest updates and support.</p><a href="'+esc(set.support_link)+'" target="_blank" rel="noopener">Contact support</a></div>');
+document.querySelectorAll('[data-g]').forEach(function(b){b.onclick=function(){go(b.dataset.g)}});
+$('lo').onclick=out;$('wl').onclick=function(){$('wo').scrollIntoView({behavior:'smooth'})};$('cp').onclick=function(){try{navigator.clipboard.writeText(lk);$('cp').textContent='Copied'}catch(e){}}}
+async function tasksPg(){if(!me.activated){page('<h1>Tasks</h1><div class="card"><b>Activate your account first</b><p class="m">Tasks unlock after you activate. It is free and takes a minute.</p><button class="b" id="ga">Activate now</button></div>');$('ga').onclick=function(){go('act')};return}
+page('<p class="m">Loading\u2026</p>');await refresh();var cl=await claimsMap(),pp=await pendMap();
+page('<h1>Tasks</h1><p class="m">Each task pays '+N(reward())+' into your Tasks Wallet. Come back every 24 hours.</p><div class="err" id="te"></div>'+TK.map(function(t){var rdy=!cl[t.id],pd=pp[t.id];
+return '<div class="card"><div class="row"><b>'+esc(t.title)+'</b><span class="tag '+(rdy&&!pd?'ok':'pend')+'">'+(pd?'In review':rdy?N(reward()):'Done')+'</span></div><p class="m">'+esc(t.descr||'')+'</p>'+
+(t.kind==='timer'?'<div id="t'+t.id+'"><button class="b" data-open="'+t.id+'" '+(rdy?'':'disabled')+'>Open task</button></div>':'<button class="b o" data-link="'+esc(t.link||'')+'">Open task</button><input id="pf'+t.id+'" placeholder="Your Telegram username or proof" style="margin-top:10px" '+(rdy&&!pd?'':'disabled')+'><button class="b" data-proof="'+t.id+'" '+(rdy&&!pd?'':'disabled')+'>Submit proof</button>')+'</div>'}).join(''));
+var te=function(t){$('te').textContent=t};
+document.querySelectorAll('[data-link]').forEach(function(b){b.onclick=function(){if(b.dataset.link.indexOf('https://')===0)window.open(b.dataset.link,'_blank','noopener')}});
+document.querySelectorAll('[data-open]').forEach(function(b){b.onclick=async function(){var t=TK.find(function(x){return x.id==b.dataset.open});try{await rpc('start_task',{p_task:t.id})}catch(x){return te(fail(x))}
+ if(t.link&&t.link.indexOf('https://')===0)window.open(t.link,'_blank','noopener');var c=t.secs||5,box=$('t'+t.id);
+ var iv=setInterval(function(){box.innerHTML='<button class="b" disabled>Wait '+c+'s\u2026</button>';if(c--<=0){clearInterval(iv);box.innerHTML='<button class="b" id="cl">Earn reward</button>';$('cl').onclick=async function(){this.disabled=true;try{await rpc('claim_task',{p_task:t.id});tasksPg()}catch(x){te(fail(x));tasksPg()}}}},1000)}});
+document.querySelectorAll('[data-proof]').forEach(function(b){b.onclick=async function(){var tx=$('pf'+b.dataset.proof).value.trim();if(!tx)return te('Add your proof first.');b.disabled=true;try{await rpc('submit_proof',{p_task:+b.dataset.proof,p_text:tx});tasksPg()}catch(x){te(fail(x));b.disabled=false}}})}
+async function act(){page('<p class="m">Loading\u2026</p>');await refresh();var st=[['Join our Telegram channel',me.joined_channel,'Open the channel, join, then tap the button below.'],['Add your bank details',me.bank_acct,'Needed so we can pay you.'],['Set a withdrawal PIN',me.pin_hash,'Keeps your money safe.']];
+page('<h1>Activate account</h1><p class="m">Activation is free. Finish these 3 steps.</p>'+(me.activated?'<div class="card"><span class="tag ok">Activated</span><p>Your account is active. You can start earning.</p></div>':'')+
+st.map(function(s,i){return '<div class="card"><div class="row"><b>'+(i+1)+'. '+s[0]+'</b><span class="tag '+(s[1]?'ok':'pend')+'">'+(s[1]?'Done':'Pending')+'</span></div><p class="m">'+s[2]+'</p>'+
+(i===0&&!s[1]?'<button class="b o" id="oc">Open channel</button><button class="b" id="jd">I have joined</button>':'')+(i===1&&!s[1]?'<button class="b" data-pf="bank">Add bank details</button>':'')+(i===2&&!s[1]?'<button class="b" data-pf="pin">Set PIN</button>':'')+'</div>'}).join('')+'<div class="err" id="er"></div>');
+if($('oc'))$('oc').onclick=function(){window.open(set.support_link,'_blank','noopener')};
+if($('jd'))$('jd').onclick=async function(){this.disabled=true;try{await rpc('mark_joined');act()}catch(x){er(fail(x))}};
+document.querySelectorAll('[data-pf]').forEach(function(b){b.onclick=function(){go('me',b.dataset.pf)}})}
+async function refs(){page('<p class="m">Loading\u2026</p>');await refresh();var r=await sb.from('profiles').select('username,name,activated').eq('inv_code',me.code).order('created_at',{ascending:false}),rr=r.data||[];
+page('<h1>Rewards</h1><div class="hero2"><span>Sales Wallet</span><div class="big">'+N(me.sales_bal)+'</div><span>Earned from referrals: '+N(me.ref_earned)+'</span></div><p class="m">You earn '+N(set.ref_bonus)+' when a person you invite activates their account.</p>'+
+(rr.length?rr.map(function(u){return '<div class="card row"><div><b>'+esc(u.username)+'</b><div class="m">'+esc(u.name)+'</div></div><span class="tag '+(u.activated?'ok':'pend')+'">'+(u.activated?'Activated':'Pending')+'</span></div>'}).join(''):'<div class="card m">No referrals yet. Share your link from Home.</div>'))}
+async function wd(){page('<p class="m">Loading\u2026</p>');await refresh();var s=ww==='sales',o=s?salesOpen():tasksOpen(),mn=s?set.sales_min:set.tasks_min,mm=msg;msg='';
+var h=await sb.from('withdrawals').select('*').eq('user_id',me.id).order('created_at',{ascending:false}),mine=h.data||[];
+page('<h1>Withdraw</h1><div class="w2"><button class="card wsel'+(s?' on':'')+'" data-w="sales"><span class="m">Sales Wallet</span><div style="font-size:20px;font-weight:800">'+N(me.sales_bal)+'</div></button><button class="card wsel'+(s?'':' on')+'" data-w="tasks"><span class="m">Tasks Wallet</span><div style="font-size:20px;font-weight:800">'+N(me.tasks_bal)+'</div></button></div>'+
+'<div class="card"><p class="m">'+(s?'Opens 12:00 AM and closes 4:00 PM every day.':'Opens every Friday from 8:00 AM to 9:30 AM.')+' Minimum '+N(mn)+'. Right now: <b>'+(o?'open':'closed')+'</b> (Nigeria time).</p>'+(me.activated?'':'<div class="err">Activate your account first.</div>')+
+(me.bank_acct?'<p>'+esc(me.bank_name)+' \u00b7 '+esc(me.bank_acct)+'<br><span class="m">'+esc(me.bank_holder)+'</span></p>':'<p class="m">Add your bank details in Profile first.</p>')+f('amt','Amount','Enter amount','','number')+f('wp','Withdrawal PIN','4-digit PIN','','password')+'<div class="err" id="er">'+esc(mm)+'</div><button class="b" id="wdb" '+(o&&me.bank_acct&&me.activated?'':'disabled')+'>Request withdrawal</button></div><h2>History</h2>'+
+(mine.length?mine.map(function(w){return '<div class="card row"><div><b>'+N(w.amount)+'</b><div class="m">'+w.wallet+' wallet \u00b7 '+D(w.created_at)+'</div></div><span class="tag '+(w.status==='approved'?'ok':w.status==='rejected'?'no':'pend')+'">'+w.status+'</span></div>'}).join(''):'<div class="card m">No withdrawals yet.</div>'));
+$('wp').inputMode='numeric';$('wp').maxLength=4;
+document.querySelectorAll('[data-w]').forEach(function(b){b.onclick=function(){ww=b.dataset.w;wd()}});
+$('wdb').onclick=async function(){var a=Math.floor(+$('amt').value);if(!a||a<1)return er('Enter an amount.');this.disabled=true;try{await rpc('request_withdrawal',{p_wallet:ww,p_amount:a,p_pin:$('wp').value});msg='Withdrawal requested.';wd()}catch(x){msg=fail(x);wd()}}}
+async function prof(){var mm=msg;msg='';
+if(!sub){await refresh();var M=[['pic',P.cam,'Profile picture','Change your photo'],['info',P.user,'Personal info',esc(me.phone)],['bank',P.bank,'Bank details',me.bank_acct?esc(me.bank_name)+' \u00b7 \u2022\u2022\u2022\u2022'+esc(me.bank_acct.slice(-4)):'Not added yet'],['pw',P.key,'Change password','Keep your account safe'],['pin',P.shield,'Withdrawal PIN',me.pin_hash?'Set':'Not set yet']];
+var kc=await sb.from('profiles').select('id',{count:'exact',head:true}).eq('inv_code',me.code);
+var av=me.pic&&me.pic.indexOf('data:image/jpeg;base64,')===0?'<img alt="" src="'+me.pic+'">':ic(P.user).replace('width="24" height="24"','width="44" height="44"');
+page('<h1>Profile</h1>'+(mm?'<div class="m" style="color:var(--g2);font-weight:700">'+esc(mm)+'</div>':'')+'<div class="pc"><div class="av">'+av+'</div><div style="min-width:0"><b style="font-size:22px;display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap">'+esc(me.name)+'</b><div>@'+esc(me.username)+'</div><div style="margin-top:6px">'+(me.activated?'Activated':'Not activated')+'</div></div><button class="ed" data-p="info">Edit</button></div>'+
+'<div class="card st"><div><b>'+new Date(me.created_at).toLocaleDateString([],{day:'numeric',month:'short',year:'numeric'})+'</b><span>MEMBER SINCE</span></div><div><b>'+(me.tasks_done||0)+'</b><span>TASKS DONE</span></div><div><b>'+(kc.count||0)+'</b><span>REFERRALS</span></div></div>'+
+'<div class="card mn">'+M.map(function(m){return '<button class="mi" data-p="'+m[0]+'"><span class="wi">'+ic(m[1])+'</span><span><b>'+m[2]+'</b><small>'+m[3]+'</small></span><span class="ch">\u203a</span></button>'}).join('')+'</div><button class="b d" id="lo">Log out</button>');
+document.querySelectorAll('[data-p]').forEach(function(b){b.onclick=function(){sub=b.dataset.p;prof()}});$('lo').onclick=out;return}
+var pg='';if(sub==='info')pg='<h1>Personal info</h1>'+f('nm','Full name','Your full name')+f('ph','Phone number','0801 234 5678','','tel')+'<p class="m">Email: '+esc(me.email)+'</p>';
+if(sub==='bank')pg='<h1>Bank details</h1>'+f('bn','Bank name','e.g. Opay')+f('ac','Account number','10 digits','','tel')+f('ho','Account name','Name on the account');
+if(sub==='pw')pg='<h1>Change password</h1>'+f('op','Current password','Current password','','password')+f('np','New password','At least 6 characters','','password');
+if(sub==='pin')pg='<h1>Withdrawal PIN</h1><p class="m">A 4-digit PIN asked on every withdrawal.</p>'+f('pn','4-digit PIN','4 digits','','password');
+if(sub==='pic')pg='<h1>Profile picture</h1><label for="fl">Choose a photo</label><input id="fl" type="file" accept="image/*" style="padding-top:12px">';
+page('<button class="b o s" id="bk">\u2190 Back</button>'+pg+'<div class="err" id="er"></div>'+(sub==='pic'?'':'<button class="b" id="sv">Save</button>'));
+var fin=async function(t){await refresh();msg=t;sub='';prof()};$('bk').onclick=function(){sub='';prof()};
+if(sub==='info'){$('nm').value=me.name;$('ph').value=me.phone}if(sub==='bank'&&me.bank_acct){$('bn').value=me.bank_name;$('ac').value=me.bank_acct;$('ho').value=me.bank_holder}if(sub==='pin'){$('pn').inputMode='numeric';$('pn').maxLength=4}
+if(sub==='pic')$('fl').onchange=function(){var fl=this.files[0];if(!fl||fl.type.indexOf('image/')!==0)return er('Choose an image file.');var r=new FileReader();r.onload=function(){var im=new Image();im.onload=async function(){var c=document.createElement('canvas');c.width=c.height=120;var s=Math.min(im.width,im.height);c.getContext('2d').drawImage(im,(im.width-s)/2,(im.height-s)/2,s,s,0,0,120,120);var u=await sb.from('profiles').update({pic:c.toDataURL('image/jpeg',.7)}).eq('id',me.id);if(u.error)return er(fail(u.error));fin('Photo updated.')};im.onerror=function(){er('Could not read that image.')};im.src=r.result};r.readAsDataURL(fl)};
+if($('sv'))$('sv').onclick=async function(){var b=this,g=function(i){return $(i).value.trim()};b.disabled=true;
+try{
+if(sub==='info'){var p=g('ph').replace(/[\s-]/g,'');if(g('nm').length<3)return er('Enter your full name.');if(!/^\+?\d{7,15}$/.test(p))return er('Enter a valid phone number.');var u=await sb.from('profiles').update({name:g('nm'),phone:p}).eq('id',me.id);if(u.error)return er(fail(u.error));await fin('Saved.')}
+else if(sub==='bank'){var a=g('ac').replace(/\s/g,'');if(!g('bn')||!g('ho')||!/^\d{10}$/.test(a))return er('Fill all fields. Account number is 10 digits.');await rpc('save_bank',{p_bank:g('bn'),p_acct:a,p_holder:g('ho')});await fin('Bank details saved.')}
+else if(sub==='pw'){if($('np').value.length<6)return er('New password must be at least 6 characters.');var c=await sb.auth.signInWithPassword({email:me.email,password:$('op').value});if(c.error)return er('Current password is wrong.');var w=await sb.auth.updateUser({password:$('np').value});if(w.error)return er(fail(w.error));await fin('Password changed.')}
+else if(sub==='pin'){if(!/^\d{4}$/.test(g('pn')))return er('PIN must be exactly 4 digits.');await rpc('set_pin',{p_pin:g('pn')});await fin('Withdrawal PIN set.')}
+}catch(x){er(fail(x))}finally{b.disabled=false}}}
+async function umap(){var r=await sb.from('profiles').select('id,username,name,code,bank_name,bank_acct,bank_holder'),m={};(r.data||[]).forEach(function(u){m[u.id]=u});return m}
+async function admin(){var s=sub||'users';page('<p class="m">Loading\u2026</p>');await refresh();
+var h='<h1>Admin</h1><div class="tabs">'+[['users','Users'],['tasks','Tasks'],['proofs','Proofs'],['wds','Withdrawals'],['set','Settings']].map(function(t){return '<button class="b s '+(s===t[0]?'':'o')+'" data-s="'+t[0]+'">'+t[1]+'</button>'}).join('')+'</div><div class="err" id="er"></div>',U;
+if(s==='users'){var r=await sb.from('profiles').select('*').order('created_at',{ascending:false}).limit(300),us=(r.data||[]).filter(function(u){return !u.is_admin});
+ h+='<p class="m">'+us.length+' users</p>'+us.map(function(u){var rc=us.filter(function(x){return x.inv_code===u.code});return '<div class="card"><div class="row"><b>'+esc(u.name)+'</b><span class="tag '+(u.activated?'ok':'pend')+'">'+(u.activated?'Activated':'Pending')+'</span></div><div class="m">@'+esc(u.username)+' (code '+esc(u.code)+') \u00b7 '+esc(u.phone)+' \u00b7 '+esc(u.email)+'<br>Sales '+N(u.sales_bal)+' \u00b7 Tasks '+N(u.tasks_bal)+' \u00b7 Invited by '+esc(u.inv_code||'Admin')+'<br>Referrals: '+rc.length+(rc.length?' ('+rc.map(function(x){return esc(x.username)+(x.activated?' \u2713':' \u2026')}).join(', ')+')':'')+'</div><div style="margin-top:8px;display:flex;gap:6px;flex-wrap:wrap"><button class="b o s" data-cr="sales:'+u.id+'">Sales +/-</button><button class="b o s" data-cr="tasks:'+u.id+'">Tasks +/-</button>'+(u.activated?'':'<button class="b s" data-ac="'+u.id+'">Activate</button>')+'</div></div>'}).join('')+'<button class="b" data-all="tasks">Add money to all (Tasks Wallet)</button><button class="b o" data-all="sales">Add money to all (Sales Wallet)</button>'}
+if(s==='tasks')h+=TK.map(function(t){return '<div class="card row"><div><b>'+esc(t.title)+'</b><div class="m">'+t.kind+(t.kind==='timer'?' \u00b7 '+t.secs+'s':'')+'</div></div><button class="b d s" data-dt="'+t.id+'">Delete</button></div>'}).join('')+'<div class="card"><b>Add task</b>'+f('nt','Title','Task title')+'<label for="ty">Type</label><select id="ty"><option value="timer">Timed (stay X seconds, then earn)</option><option value="proof">Proof (you approve)</option></select>'+f('nl','Link (https://\u2026)','Task or ad link')+f('ns','Seconds (timed tasks)','5','','number')+f('nd','Instructions','What should users do?')+'<button class="b" id="at">Add task</button><p class="m">Each task pays the daily reward divided by the number of tasks.</p></div>';
+if(s==='proofs'){U=await umap();var pr=(await sb.from('proofs').select('*').eq('status','pending').order('created_at')).data||[];h+=pr.length?pr.map(function(p){var t=TK.find(function(x){return x.id===p.task_id}),u=U[p.user_id]||{};return '<div class="card"><b>'+esc(u.name)+' (@'+esc(u.username)+')</b><div class="m">'+esc(t?t.title:'')+'<br>'+esc(p.proof)+'<br>'+D(p.created_at)+'</div><div style="margin-top:8px"><button class="b s" data-ap="'+p.id+'">Approve</button> <button class="b d s" data-rp="'+p.id+'">Reject</button></div></div>'}).join(''):'<div class="card m">No pending proofs.</div>'}
+if(s==='wds'){U=await umap();var ws=(await sb.from('withdrawals').select('*').order('created_at',{ascending:false}).limit(200)).data||[];h+=ws.map(function(w){var u=U[w.user_id]||{};return '<div class="card"><div class="row"><b>'+N(w.amount)+' \u00b7 '+w.wallet+'</b><span class="tag '+(w.status==='approved'?'ok':w.status==='rejected'?'no':'pend')+'">'+w.status+'</span></div><div class="m">'+esc(u.name)+' (@'+esc(u.username)+')<br>'+(u.bank_acct?esc(u.bank_name)+' \u00b7 '+esc(u.bank_acct)+' \u00b7 '+esc(u.bank_holder):'No bank')+'<br>'+D(w.created_at)+'</div>'+(w.status==='pending'?'<div style="margin-top:8px"><button class="b s" data-aw="'+w.id+'">Approve (paid)</button> <button class="b d s" data-rw="'+w.id+'">Reject</button></div>':'')+'</div>'}).join('')||'<div class="card m">No withdrawals.</div>'}
+if(s==='set')h+='<div class="card">'+f('sd','Daily task reward per user (\u20a6)','100','','number')+f('sb','Referral bonus per activated referral (\u20a6)','400','','number')+f('sm','Sales Wallet minimum withdrawal (\u20a6)','1000','','number')+f('st','Tasks Wallet minimum withdrawal (\u20a6)','2000','','number')+f('ss','Support link','https://t.me/\u2026')+'<label style="display:flex;gap:8px;align-items:center;font-weight:400"><input type="checkbox" id="so" style="width:20px;height:20px"> Open both withdrawal windows now</label><button class="b" id="sv">Save settings</button></div><button class="b o" id="pw">Change admin password</button>';
+page(h+'<button class="b d" id="lo">Log out</button>');
+if(s==='set'){$('sd').value=set.daily_reward;$('sb').value=set.ref_bonus;$('sm').value=set.sales_min;$('st').value=set.tasks_min;$('ss').value=set.support_link;$('so').checked=set.open_now}
+var A=function(sel,fn){document.querySelectorAll(sel).forEach(function(b){b.onclick=async function(){try{await fn(b)}catch(x){er(fail(x))}}})};
+A('[data-s]',function(b){sub=b.dataset.s;admin()});
+A('[data-cr]',async function(b){var p=b.dataset.cr.split(':'),a=parseInt(prompt('Amount to add (negative to remove):','0'),10);if(a){await rpc('admin_adjust',{p_user:p[1],p_wallet:p[0],p_amount:a});admin()}});
+A('[data-ac]',async function(b){await rpc('admin_activate',{p_user:b.dataset.ac});admin()});
+A('[data-all]',async function(b){var a=parseInt(prompt('Amount to add to every user:','0'),10);if(a>0&&confirm('Add '+N(a)+' to every user?')){await rpc('admin_add_all',{p_wallet:b.dataset.all,p_amount:a});admin()}});
+A('[data-dt]',async function(b){if(!confirm('Delete this task?'))return;var u=await sb.from('tasks').update({active:false}).eq('id',b.dataset.dt);if(u.error)throw u.error;admin()});
+if($('at'))$('at').onclick=async function(){var t=$('nt').value.trim();if(!t)return er('Add a title.');var l=$('nl').value.trim();if(l&&l.indexOf('https://')!==0)return er('Link must start with https://');var i=await sb.from('tasks').insert({title:t,kind:$('ty').value,link:l||null,secs:+$('ns').value||5,descr:$('nd').value.trim()});if(i.error)return er(fail(i.error));admin()};
+A('[data-ap]',async function(b){await rpc('admin_review_proof',{p_id:+b.dataset.ap,p_ok:true});admin()});
+A('[data-rp]',async function(b){await rpc('admin_review_proof',{p_id:+b.dataset.rp,p_ok:false});admin()});
+A('[data-aw]',async function(b){await rpc('admin_set_withdrawal',{p_id:+b.dataset.aw,p_ok:true});admin()});
+A('[data-rw]',async function(b){if(!confirm('Reject and refund this withdrawal?'))return;await rpc('admin_set_withdrawal',{p_id:+b.dataset.rw,p_ok:false});admin()});
+if($('sv'))$('sv').onclick=async function(){try{await rpc('admin_save_settings',{p_daily:+$('sd').value||100,p_bonus:+$('sb').value||0,p_smin:+$('sm').value||1000,p_tmin:+$('st').value||2000,p_open:$('so').checked,p_link:$('ss').value.trim()});admin()}catch(x){er(fail(x))}};
+if($('pw'))$('pw').onclick=async function(){var p=prompt('New admin password (6+ characters):');if(p&&p.length>=6){var r=await sb.auth.updateUser({password:p});alert(r.error?r.error.message:'Changed.')}};
+$('lo').onclick=out}
+sb.auth.onAuthStateChange(function(ev){if(ev==='PASSWORD_RECOVERY')auth('new')});
+(async function(){page('<div class="ac" style="padding-top:40vh;color:#8fa89b">Loading\u2026</div>');
+ try{await refresh();var s=(await sb.auth.getSession()).data.session;if(s&&!me){await sb.auth.signOut()}}catch(e){}
+ if(/type=recovery/.test(location.hash))return;R()})();
+</script></body></html>
